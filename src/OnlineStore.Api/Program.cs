@@ -114,6 +114,8 @@ app.MapPost("/orders/{id:guid}/pay", async (
     return Results.Ok(order);
 });
 
+app.MapReturnEndpoints();
+
 app.Run();
 
 public sealed record CreateOrderLineRequest(
