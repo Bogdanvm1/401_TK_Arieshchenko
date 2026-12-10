@@ -1,0 +1,24 @@
+name: .NET CI
+
+on:
+  push:
+    branches: [main, project/15-ci-release]
+  pull_request:
+    branches: [main, feature/14-return-requests]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+
+      - run: dotnet restore
+
+      - run: dotnet build --configuration Release --no-restore
+
+      - run: dotnet test --configuration Release --no-build
